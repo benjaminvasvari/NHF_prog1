@@ -1,59 +1,71 @@
 #include <stdio.h>
 
+#include "actions.h"
 #include "menu.h"
+#include "szotar.h"
 #include "debugmalloc.h"
 
-int main(void) {
-    const char *dictionary_name = NULL;     /* NULL = nincs megnyitott szótár */
+int main(void)
+{
+    Dictionary dict;
+    int dictionary_open = 0;
     int running = 1;
 
-    while (running) { // dokumentáció milyen függvények milyen paramétereket várnak stb pdf-be
-        menu_print(dictionary_name);
+    while (running)
+    {
+        menu_print(dictionary_open ? dict.file_name : NULL);
         int choice = menu_read_choice();
 
-        if (!menu_item_available(choice, dictionary_name != NULL)) {
-            menu_print_error(choice, dictionary_name != NULL);
+        if (!menu_item_available(choice, dictionary_open))
+        {
+            menu_print_error(choice, dictionary_open);
             menu_wait_for_enter();
             continue;
         }
 
-        switch (choice) {
-            case MENU_OPEN:
-                printf("\n  Szótár megnyitása: még nincs kész.\n");
-                dictionary_name = "teszt.szt";   /* ideiglenes, amíg nincs valódi megnyitás */
-                break;
-            case MENU_NEW:
-                printf("\n  Új szótár létrehozása: még nincs kész.\n");
-                dictionary_name = "teszt.szt";   /* ideiglenes */
-                break;
-            case MENU_ADD:
-                printf("\n  Szócikk felvétele: még nincs kész.\n");
-                break;
-            case MENU_EDIT:
-                printf("\n  Szócikk módosítása: még nincs kész.\n");
-                break;
-            case MENU_DELETE:
-                printf("\n  Szócikk törlése: még nincs kész.\n");
-                break;
-            case MENU_SEARCH:
-                printf("\n  Keresés: még nincs kész.\n");
-                break;
-            case MENU_LIST:
-                printf("\n  Listázás: még nincs kész.\n");
-                break;
-            case MENU_SAVE:
-                printf("\n  Mentés: még nincs kész.\n");
-                break;
-            case MENU_EXIT:
+        switch (choice)
+        {
+        case MENU_OPEN:
+            action_open(&dict, &dictionary_open);
+            break;
+        case MENU_NEW:
+            action_new(&dict, &dictionary_open);
+            break;
+        case MENU_ADD:
+            action_add(&dict);
+            break;
+        case MENU_EDIT:
+            printf("\n  Szócikk módosítása: még nincs kész.\n");
+            break;
+        case MENU_DELETE:
+            printf("\n  Szócikk törlése: még nincs kész.\n");
+            break;
+        case MENU_SEARCH:
+            printf("\n  Keresés: még nincs kész.\n");
+            break;
+        case MENU_LIST:
+            action_list(&dict);
+            break;
+        case MENU_SAVE:
+            action_save(&dict);
+            break;
+        case MENU_EXIT:
+            if (action_exit(&dict, dictionary_open))
+            {
                 running = 0;
-                break;
+            }
+            break;
         }
 
-        if (running) {
+        if (running)
+        {
             menu_wait_for_enter();
         }
     }
 
-
+    if (dictionary_open)
+    {
+        dictionary_free(&dict);
+    }
     return 0;
 }
