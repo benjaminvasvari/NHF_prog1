@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <dirent.h>
 
 #include "file.h"
 #include "input.h"
@@ -128,6 +129,17 @@ static int all_empty(char **fields, int count)
     return 1;
 }
 
+const char *dictionary_display_name(const char *path)
+{
+    const char *slash = strrchr(path, '/');
+
+    if (slash == NULL)
+    {
+        return path;
+    }
+    return slash + 1;
+}
+
 /* Egy szócikksort feldolgoz; hibás sornál hibaüzenetet ír és kihagyja. */
 static void load_row(Dictionary *dict, char *line, int line_number)
 {
@@ -214,4 +226,34 @@ int dictionary_load(const char *file_name, Dictionary *dict)
     loaded.modified = 0;
     *dict = loaded;
     return 1;
+}
+
+int dictionary_list_files(const char *directory)
+{
+    DIR *dir = opendir(directory);
+    struct dirent *item;
+
+    if (dir == NULL)
+    {
+        return 0;
+    }
+
+    int count = 0;
+
+    while ((item = readdir(dir)) != NULL) /* soronként a kövi bejegyzés, NULL ha vége */
+    {
+        const char *name = item->d_name;
+        size_t name_length = strlen(name);
+        size_t extension_length = strlen(DICTIONARY_EXT);
+
+        if (name_length > extension_length && strcmp(name + name_length - extension_length, DICTIONARY_EXT) == 0)
+        {
+            printf("    - %.*s\n", (int)(name_length - extension_length), name);
+
+            count++;
+        }
+    }
+
+    closedir(dir);
+    return count;
 }

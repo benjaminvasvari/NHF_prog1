@@ -10,13 +10,12 @@
 #include "debugmalloc.h"
 
 #define DICTIONARY_DIR "szotarak"
-#define DICTIONARY_EXT ".txt"
 
 /* Kiírja a kérdést, és beolvas egy sort. NULL-t ad, ha vége a bemenetnek. */
 static char *prompt(const char *question)
 {
     printf("%s", question);
-    (stdout);
+    fflush(stdout);
     return read_line();
 }
 
@@ -57,10 +56,10 @@ static int ask_language(const Dictionary *dict)
 
     for (int i = 0; i < dict->language_count; i++)
     {
-        printf("[%d] - %s\n", i + 1, dict->language_names[i]);
+        printf("    [%d]  %s\n", i + 1, dict->language_names[i]);
     }
 
-    char *sor = prompt("Melyik nyelven keresel (szám): ");
+    char *sor = prompt("  Melyik nyelven keresel (szám): ");
 
     if (sor == NULL)
     {
@@ -79,7 +78,7 @@ static int ask_language(const Dictionary *dict)
 }
 
 /* A beírt névből elkészíti a fájl elérési útját: szotarak/<név>.szt
-   (ha a név már .szt-re végződik, nem teszi hozzá újra). A hívó szabadítja fel. */
+   (ha a név már .txt-re végződik, nem teszi hozzá újra). A hívó szabadítja fel. */
 static char *build_path(const char *name)
 {
     size_t name_length = strlen(name);
@@ -257,6 +256,13 @@ void action_open(Dictionary *dict, int *is_open)
         return;
     }
 
+    printf("\n  Elérhető szótárak:\n");
+    if (dictionary_list_files(DICTIONARY_DIR) == 0)
+    {
+        printf("  Nincs elérhető szótár. Hozz létre egyet az új szótár menüponttal.\n");
+        return;
+    }
+
     char *file_name = read_dictionary_path("\n  A megnyitandó szótár neve: ");
     if (file_name == NULL)
     {
@@ -273,7 +279,7 @@ void action_open(Dictionary *dict, int *is_open)
         *dict = loaded;
         *is_open = 1;
 
-        printf("\n  Megnyitva: %s\n  Nyelvek: ", dict->file_name);
+        printf("\n  Megnyitva: %s\n  Nyelvek: ", dictionary_display_name(dict->file_name));
         for (int i = 0; i < dict->language_count; i++)
         {
             printf("%s%s", i > 0 ? ", " : "", dict->language_names[i]);
@@ -380,7 +386,7 @@ void action_save(Dictionary *dict)
     if (dictionary_save(dict))
     {
         dict->modified = 0;
-        printf("\n  Mentve: %s\n", dict->file_name);
+        printf("\n  Mentve: %s\n", dictionary_display_name(dict->file_name));
     }
     else
     {
@@ -420,7 +426,7 @@ void action_delete(Dictionary *dict)
         return;
     }
 
-    char *szo = prompt("  Add meg a keresett szót:");
+    char *szo = prompt("  Add meg a keresett szót: ");
 
     if (szo == NULL || szo[0] == '\0')
     {
@@ -438,7 +444,9 @@ void action_delete(Dictionary *dict)
         return;
     }
 
+    printf("\n  Találat:\n");
     entry_print(dict, entry);
+    printf("\n");
 
     int yes_no = ask_yes_no("  Biztosan törli? (i/n): ");
 
@@ -446,5 +454,49 @@ void action_delete(Dictionary *dict)
     {
         entry_remove(dict, entry);
         printf("  A szócikk sikeresen törölve.\n");
+    }
+}
+
+void action_search(const Dictionary *dict)
+{
+    int nyelv = ask_language(dict);
+
+    if (nyelv == -1)
+    {
+        return;
+    }
+
+    char *szo = prompt("  Add meg a keresett szót: ");
+
+    if (szo == NULL || szo[0] == '\0')
+    {
+        free(szo);
+        return;
+    }
+
+    int talalat = 0;
+
+    printf("\n");
+
+    for (const Entry *entry = dict->first; entry != NULL; entry = entry->next)
+    {
+        if (entry->translations[nyelv] != NULL && text_equals_ignore_case(entry->translations[nyelv], szo))
+        {
+            if (talalat > 0)
+            {
+                printf("\n");
+            }
+
+            printf("  %d. találat:\n", talalat + 1);
+            entry_print(dict, entry);
+            talalat++;
+        }
+    }
+
+    free(szo);
+
+    if (talalat == 0)
+    {
+        printf("  Nincs találat.\n");
     }
 }

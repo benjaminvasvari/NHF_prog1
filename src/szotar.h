@@ -54,4 +54,7 @@ void entry_print(const Dictionary *dict, const Entry *entry);
 /* Felszabadít mindent, amit a szótár lefoglalt, és üres szótárat hagy maga után. */
 void dictionary_free(Dictionary *dict);
 
+/* Igaz (1), ha a két szöveg azonos; az ASCII betűknél a kis- és nagybetű nem számít. */
+int text_equals_ignore_case(const char *a, const char *b);
+
 #endif

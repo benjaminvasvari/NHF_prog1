@@ -23,6 +23,9 @@ int main(void)
             continue;
         }
 
+        menu_print_header(dictionary_open ? dict.file_name : NULL);
+        printf("\n");
+
         switch (choice)
         {
         case MENU_OPEN:
@@ -41,7 +44,7 @@ int main(void)
             action_delete(&dict);
             break;
         case MENU_SEARCH:
-            printf("\n  Keresés: még nincs kész.\n");
+            action_search(&dict);
             break;
         case MENU_LIST:
             action_list(&dict);

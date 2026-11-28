@@ -6,6 +6,10 @@
   "editor.tabSize": 4,
   "editor.insertSpaces": true,
   "[makefile]": { "editor.insertSpaces": false },
-  "files.associations": { "*.szt": "plaintext" },
-  "[plaintext]": { "editor.insertSpaces": false, "editor.renderWhitespace": "all" }
+  "files.associations": { "*.txt": "plaintext" },
+  "[plaintext]": {
+    "editor.insertSpaces": false,
+    "editor.renderWhitespace": "all",
+    "files.trimTrailingWhitespace": false
+  }
 }

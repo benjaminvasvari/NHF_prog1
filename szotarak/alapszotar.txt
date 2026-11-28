@@ -1,0 +1,207 @@
+magyar	angol	német
+jó reggelt	good morning	Guten Morgen
+jó napot	good afternoon	Guten Tag
+jó éjszakát	good night	Gute Nacht
+szia	hi	Hallo
+viszontlátásra	goodbye	Auf Wiedersehen
+köszönöm	thank you	Danke
+kérem	please	Bitte
+elnézést	excuse me	Entschuldigung
+igen	yes	Ja
+nem	no	Nein
+hogy vagy	how are you	Wie geht's
+család	family	Familie
+anya	mother	Mutter
+apa	father	Vater
+testvér	sibling	Geschwister
+barát	friend	Freund
+gyerek	child	Kind
+tanár	teacher	Lehrer
+diák	student	Student
+orvos	doctor	Arzt
+mérnök	engineer	Ingenieur
+alma	apple	Apfel
+körte	pear	Birne
+szilva	plum	Pflaume
+szőlő	grape	Traube
+narancs	orange	Orange
+citrom	lemon	Zitrone
+banán	banana	Banane
+eper	strawberry	Erdbeere
+cseresznye	cherry	Kirsche
+barack	peach	Pfirsich
+dinnye	melon	Melone
+kenyér	bread	Brot
+vaj	butter	Butter
+sajt	cheese	Käse
+tej	milk	Milch
+tojás	egg	Ei
+hús	meat	Fleisch
+hal	fish	Fisch
+rizs	rice	Reis
+tészta	pasta	Nudeln
+leves	soup	Suppe
+saláta	salad	Salat
+krumpli	potato	Kartoffel
+paradicsom	tomato	Tomate
+hagyma	onion	Zwiebel
+fokhagyma	garlic	Knoblauch
+sárgarépa	carrot	Karotte
+uborka	cucumber	Gurke
+paprika	pepper	Paprika
+cukor	sugar	Zucker
+só	salt	Salz
+víz	water	Wasser
+kávé	coffee	Kaffee
+tea	tea	Tee
+bor	wine	Wein
+sör	beer	Bier
+gyümölcslé	juice	Saft
+lángos	langos	
+gulyás	goulash	
+pogácsa	savoury scone	
+hungarikum		Hungarikum
+kutya	dog	Hund
+macska	cat	Katze
+ló	horse	Pferd
+tehén	cow	Kuh
+disznó	pig	Schwein
+birka	sheep	Schaf
+csirke	chicken	Huhn
+kacsa	duck	Ente
+nyúl	rabbit	Kaninchen
+egér	mouse	Maus
+madár	bird	Vogel
+medve	bear	Bär
+farkas	wolf	Wolf
+róka	fox	Fuchs
+sas	eagle	Adler
+pillangó	butterfly	Schmetterling
+méh	bee	Biene
+pók	spider	Spinne
+béka	frog	Frosch
+nap	sun	Sonne
+hold	moon	Mond
+csillag	star	Stern
+ég	sky	Himmel
+felhő	cloud	Wolke
+eső	rain	Regen
+hó	snow	Schnee
+szél	wind	Wind
+tűz	fire	Feuer
+föld	earth	Erde
+tenger	sea	Meer
+folyó	river	Fluss
+tó	lake	See
+hegy	mountain	Berg
+erdő	forest	Wald
+fa	tree	Baum
+virág	flower	Blume
+fű	grass	Gras
+kő	stone	Stein
+homok	sand	Sand
+ház	house	Haus
+lakás	apartment	Wohnung
+szoba	room	Zimmer
+konyha	kitchen	Küche
+ajtó	door	Tür
+ablak	window	Fenster
+asztal	table	Tisch
+szék	chair	Stuhl
+ágy	bed	Bett
+kert	garden	Garten
+város	city	Stadt
+falu	village	Dorf
+utca	street	Straße
+híd	bridge	Brücke
+iskola	school	Schule
+egyetem	university	Universität
+könyvtár	library	Bibliothek
+kórház	hospital	Krankenhaus
+bolt	shop	Geschäft
+pályaudvar	railway station	Bahnhof
+repülőtér	airport	Flughafen
+kollégium	dormitory	Studentenwohnheim
+nap	day	Tag
+hét	week	Woche
+hónap	month	Monat
+év	year	Jahr
+óra	hour	Stunde
+óra	clock	Uhr
+perc	minute	Minute
+reggel	morning	Morgen
+este	evening	Abend
+éjszaka	night	Nacht
+ma	today	heute
+tegnap	yesterday	gestern
+holnap	tomorrow	morgen
+hétfő	Monday	Montag
+péntek	Friday	Freitag
+vasárnap	Sunday	Sonntag
+nagy	big	groß
+kicsi	small	klein
+szép	beautiful	schön
+gyors	fast	schnell
+lassú	slow	langsam
+új	new	neu
+régi	old	alt
+jó	good	gut
+rossz	bad	schlecht
+meleg	warm	warm
+hideg	cold	kalt
+piros	red	rot
+kék	blue	blau
+zöld	green	grün
+sárga	yellow	gelb
+fekete	black	schwarz
+fehér	white	weiß
+enni	to eat	essen
+inni	to drink	trinken
+menni	to go	gehen
+jönni	to come	kommen
+tanulni	to learn	lernen
+olvasni	to read	lesen
+írni	to write	schreiben
+látni	to see	sehen
+szeretni	to love	lieben
+dolgozni	to work	arbeiten
+aludni	to sleep	schlafen
+futni	to run	laufen
+programozni	to program	programmieren
+számítógép	computer	Computer
+program	program	Programm
+adat	data	Daten
+fájl	file	Datei
+mappa	folder	Ordner
+memória	memory	Speicher
+processzor	processor	Prozessor
+hálózat	network	Netzwerk
+billentyűzet	keyboard	Tastatur
+képernyő	screen	Bildschirm
+változó	variable	Variable
+függvény	function	Funktion
+tömb	array	Array
+mutató	pointer	Zeiger
+lista	list	Liste
+fordító	compiler	Compiler
+hiba	error	Fehler
+szoftver	software	Software
+algoritmus	algorithm	Algorithmus
+adatbázis	database	Datenbank
+jelszó	password	Passwort
+felhasználó	user	Benutzer
+kód	code	Code
+előadás	lecture	Vorlesung
+gyakorlat	tutorial	Übung
+vizsga	exam	Prüfung
+jegy	grade	Note
+házi feladat	homework	Hausaufgabe
+tantárgy	subject	Fach
+könyv	book	Buch
+toll	pen	Kugelschreiber
+füzet	notebook	Heft
+bank	bank	Bank
+pad	bench	Bank
+kar	arm	Arm
+kár	damage	Schaden
+kutya	dog	

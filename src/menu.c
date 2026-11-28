@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "menu.h"
+#include "file.h"
 #include "debugmalloc.h"
 
 #define LINE_WIDTH 40
@@ -9,7 +10,9 @@
 static void print_line(char c)
 {
     for (int i = 0; i < LINE_WIDTH; i++)
+    {
         putchar(c);
+    }
     putchar('\n');
 }
 
@@ -19,7 +22,7 @@ static void clear_screen(void)
     printf("\033[2J\033[H");
 }
 
-void menu_print(const char *dictionary_name)
+void menu_print_header(const char *dictionary_name)
 {
     clear_screen();
 
@@ -29,13 +32,18 @@ void menu_print(const char *dictionary_name)
 
     if (dictionary_name != NULL)
     {
-        printf("  Megnyitott szótár: %s\n", dictionary_name);
+        printf("  Megnyitott szótár: %s\n", dictionary_display_name(dictionary_name));
     }
     else
     {
         printf("  Nincs megnyitott szótár.\n");
     }
     print_line('-');
+}
+
+void menu_print(const char *dictionary_name)
+{
+    menu_print_header(dictionary_name);
 
     printf("  Szótár\n");
     printf("    [%d]  Szótár megnyitása\n", MENU_OPEN);

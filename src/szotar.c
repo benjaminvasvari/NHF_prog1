@@ -26,6 +26,44 @@ static void entry_free(const Dictionary *dict, Entry *entry)
     free(entry);               /* végül maga a szócikk */
 }
 
+int text_equals_ignore_case(const char *a, const char *b)
+{
+    int i = 0;
+
+    while (a[i] != '\0' && b[i] != '\0')
+    {
+        char x = a[i];
+        char y = b[i];
+
+        if (x >= 'A' && x <= 'Z')
+        {
+            x = x - 'A' + 'a';
+        }
+
+        if (y >= 'A' && y <= 'Z')
+        {
+            y = y - 'A' + 'a';
+        }
+        if (x != y)
+        {
+            return 0;
+        }
+
+        i++;
+    }
+
+    /* 4) mikor egyezik a két szöveg? Gondold végig: mi igaz a[i]-re és b[i]-re, ha
+          mindkettő egyszerre ért a végére, és mi, ha csak az egyik? */
+    if (a[i] == '\0' && b[i] == '\0')
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
 /* Szótár létrehozása */
 Dictionary dictionary_create(const char *file_name, char **language_names, int language_count)
 {
@@ -152,6 +190,18 @@ void dictionary_print(const Dictionary *dict)
         return;
     }
 
+    /* Fejléc: a nyelvek nevei */
+    printf("  ");
+    for (int i = 0; i < dict->language_count; i++)
+    {
+        if (i > 0)
+        {
+            printf(" | ");
+        }
+        printf("%s", dict->language_names[i]);
+    }
+    printf("\n  ----------------------------------------\n");
+
     int number = 1;
     for (const Entry *entry = dict->first; entry != NULL; entry = entry->next)
     {
@@ -167,6 +217,9 @@ void dictionary_print(const Dictionary *dict)
         printf("\n");
         number++;
     }
+
+    printf("  ----------------------------------------\n");
+    printf("  Összesen: %d szócikk\n", dictionary_entry_count(dict));
 }
 
 void entry_print(const Dictionary *dict, const Entry *entry)

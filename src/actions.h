@@ -17,6 +17,9 @@ void action_add(Dictionary *dict);
 /* Az összes szócikk listázása. */
 void action_list(const Dictionary *dict);
 
+/* Keresés */
+void action_search(const Dictionary *dict);
+
 /* A szótár mentése a fájlba. */
 void action_save(Dictionary *dict);
 

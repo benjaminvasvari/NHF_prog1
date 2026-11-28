@@ -19,6 +19,9 @@ typedef enum {
    az új szótár és a kilépés látszik). */
 void menu_print(const char *dictionary_name);
 
+/* Csak a fejlécet írja ki (a képernyő törlése után): ez marad felül egy menüpont futása közben. */
+void menu_print_header(const char *dictionary_name);
+
 /* Beolvas egy menüválasztást. Visszaadja a számot; -1, ha nem szám; 0 (kilépés), ha vége a bemenetnek. */
 int menu_read_choice(void);
 

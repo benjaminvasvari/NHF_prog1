@@ -1,0 +1,13 @@
+magyar	angol	német
+alma	apple	Apfel
+Alma	Apple Inc.	Apple
+kutya	dog	Hund
+macska	cat	Katze
+ház	house	Haus
+ég	sky	Himmel
+Ég	heaven	
+kenyér	bread	
+bank	bank	Bank
+pad	bench	Bank
+	cheese	Käse
+jó reggelt	good morning	Guten Morgen
