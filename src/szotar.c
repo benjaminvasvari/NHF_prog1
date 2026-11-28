@@ -15,6 +15,18 @@ static char *copy_string(const char *text)
     return copy;
 }
 
+/* Egyetlen szócikk memóriáját szabadítja fel. */
+static void entry_free(const Dictionary *dict, Entry *entry)
+{
+    for (int i = 0; i < dict->language_count; i++)
+    {
+        free(entry->translations[i]); /* belülről kifelé: a szövegek */
+    }
+    free(entry->translations); /* aztán a pointertömb */
+    free(entry);               /* végül maga a szócikk */
+}
+
+/* Szótár létrehozása */
 Dictionary dictionary_create(const char *file_name, char **language_names, int language_count)
 {
     Dictionary dict;
@@ -55,6 +67,57 @@ Entry *entry_add(Dictionary *dict)
 
     dict->modified = 1;
     return entry;
+}
+
+Entry *entry_find(const Dictionary *dict, int language_index, const char *text)
+{
+    for (Entry *entry = dict->first; entry != NULL; entry = entry->next)
+    {
+
+        if (entry->translations[language_index] != NULL)
+        {
+            if (strcmp(entry->translations[language_index], text) == 0) /* 0 ha egyeznek */
+            {
+                return entry;
+            }
+        }
+    }
+    return NULL;
+}
+
+void entry_remove(Dictionary *dict, Entry *target)
+{
+    Entry *elozo = NULL;
+    Entry *futo = dict->first;
+
+    while (futo != target)
+    {
+        elozo = futo;
+        futo = futo->next;
+    }
+
+    if (elozo == NULL && dict->last == futo)
+    {
+        dict->first = NULL;
+        dict->last = NULL;
+    }
+    else if (elozo == NULL)
+    {
+        dict->first = dict->first->next;
+    }
+    else if (dict->last == futo)
+    {
+        elozo->next = NULL;
+        dict->last = elozo;
+    }
+    else
+    {
+        elozo->next = futo->next;
+    }
+
+    entry_free(dict, futo);
+
+    dict->modified = 1;
 }
 
 void translation_set(Entry *entry, int language_index, const char *text)
@@ -106,6 +169,14 @@ void dictionary_print(const Dictionary *dict)
     }
 }
 
+void entry_print(const Dictionary *dict, const Entry *entry)
+{
+    for (int i = 0; i < dict->language_count; i++)
+    {
+        printf("  %s: %s\n", dict->language_names[i], entry->translations[i] != NULL ? entry->translations[i] : "-");
+    }
+}
+
 void dictionary_free(Dictionary *dict)
 {
     Entry *entry = dict->first;
@@ -113,12 +184,9 @@ void dictionary_free(Dictionary *dict)
     while (entry != NULL)
     {
         Entry *next = entry->next; /* előbb eltesszük a következőt! */
-        for (int i = 0; i < dict->language_count; i++)
-        {
-            free(entry->translations[i]); /* belülről kifelé: a szövegek */
-        }
-        free(entry->translations); /* aztán a pointertömb */
-        free(entry);               /* végül maga a szócikk */
+
+        entry_free(dict, entry);
+
         entry = next;
     }
 

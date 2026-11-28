@@ -10,13 +10,13 @@
 #include "debugmalloc.h"
 
 #define DICTIONARY_DIR "szotarak"
-#define DICTIONARY_EXT ".szt"
+#define DICTIONARY_EXT ".txt"
 
 /* Kiírja a kérdést, és beolvas egy sort. NULL-t ad, ha vége a bemenetnek. */
 static char *prompt(const char *question)
 {
     printf("%s", question);
-    fflush(stdout);
+    (stdout);
     return read_line();
 }
 
@@ -49,6 +49,33 @@ static int file_exists(const char *file_name)
     }
     fclose(fp);
     return 1;
+}
+
+static int ask_language(const Dictionary *dict)
+{
+    int szam = 0;
+
+    for (int i = 0; i < dict->language_count; i++)
+    {
+        printf("[%d] - %s\n", i + 1, dict->language_names[i]);
+    }
+
+    char *sor = prompt("Melyik nyelven keresel (szám): ");
+
+    if (sor == NULL)
+    {
+        return -1;
+    }
+
+    if (sscanf(sor, "%d", &szam) != 1 || szam < 1 || szam > dict->language_count)
+    {
+        printf("  Értelmes számot adj meg!\n");
+        free(sor);
+        return -1;
+    }
+
+    free(sor);
+    return szam - 1;
 }
 
 /* A beírt névből elkészíti a fájl elérési útját: szotarak/<név>.szt
@@ -368,4 +395,56 @@ int action_exit(Dictionary *dict, int is_open)
         return 1;
     }
     return confirm_unsaved(dict);
+}
+
+static int ask_yes_no(const char *question)
+{
+    char *sor = prompt(question);
+
+    if (sor != NULL && strcmp(sor, "i") == 0)
+    {
+        free(sor);
+        return 1;
+    }
+
+    free(sor);
+    return 0;
+}
+
+void action_delete(Dictionary *dict)
+{
+    int nyelv = ask_language(dict);
+
+    if (nyelv == -1)
+    {
+        return;
+    }
+
+    char *szo = prompt("  Add meg a keresett szót:");
+
+    if (szo == NULL || szo[0] == '\0')
+    {
+        free(szo);
+        return;
+    }
+
+    Entry *entry = entry_find(dict, nyelv, szo);
+
+    free(szo);
+
+    if (entry == NULL)
+    {
+        printf("  Nincs találat.\n");
+        return;
+    }
+
+    entry_print(dict, entry);
+
+    int yes_no = ask_yes_no("  Biztosan törli? (i/n): ");
+
+    if (yes_no)
+    {
+        entry_remove(dict, entry);
+        printf("  A szócikk sikeresen törölve.\n");
+    }
 }

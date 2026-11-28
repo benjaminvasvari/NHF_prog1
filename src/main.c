@@ -38,7 +38,7 @@ int main(void)
             printf("\n  Szócikk módosítása: még nincs kész.\n");
             break;
         case MENU_DELETE:
-            printf("\n  Szócikk törlése: még nincs kész.\n");
+            action_delete(&dict);
             break;
         case MENU_SEARCH:
             printf("\n  Keresés: még nincs kész.\n");
