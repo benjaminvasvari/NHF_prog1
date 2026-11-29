@@ -77,7 +77,7 @@ static int ask_language(const Dictionary *dict)
     return szam - 1;
 }
 
-/* A beírt névből elkészíti a fájl elérési útját: szotarak/<név>.szt
+/* A beírt névből elkészíti a fájl elérési útját: szotarak/<név>.txt
    (ha a név már .txt-re végződik, nem teszi hozzá újra). A hívó szabadítja fel. */
 static char *build_path(const char *name)
 {
@@ -142,7 +142,7 @@ static int confirm_unsaved(Dictionary *dict)
             if (dictionary_save(dict))
             {
                 dict->modified = 0;
-                printf("  Mentve: %s\n", dict->file_name);
+                printf("  Mentve: %s\n", dictionary_display_name(dict->file_name));
                 result = 1;
             }
             else
@@ -337,7 +337,7 @@ void action_new(Dictionary *dict, int *is_open)
     }
     *dict = created;
     *is_open = 1;
-    printf("  Az új szótár létrejött és meg van nyitva: %s\n", dict->file_name);
+    printf("  Az új szótár létrejött és meg van nyitva: %s\n", dictionary_display_name(dict->file_name));
 }
 
 void action_add(Dictionary *dict)
