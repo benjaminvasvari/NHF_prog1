@@ -350,7 +350,7 @@ void action_new(Dictionary *dict, int *is_open)
     free_strings(names, language_count);
     free(file_name);
 
-    mkdir(DICTIONARY_DIR, 0755); /* ha a mappa még nincs meg, létrehozza (ha megvan, nem baj) */
+    MAKE_DIRECTORY(DICTIONARY_DIR); /* ha a mappa még nincs meg, létrehozza (ha megvan, nem baj) */
 
     if (!dictionary_save(&created))
     {

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "menu.h"
 #include "file.h"
@@ -16,10 +17,15 @@ static void print_line(char c)
     putchar('\n');
 }
 
-/* ANSI escape: képernyő törlése és a kurzor a bal felső sarokba. */
+/* Képernyő törlése: Windowson a cls parancs, máshol ANSI escape (és a kurzor a bal felső sarokba). */
 static void clear_screen(void)
 {
+#ifdef _WIN32
+    fflush(stdout);
+    system("cls");
+#else
     printf("\033[2J\033[H");
+#endif
 }
 
 void menu_print_header(const char *dictionary_name)
