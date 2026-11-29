@@ -4,6 +4,7 @@
 #include "szotar.h"
 
 #define DICTIONARY_EXT ".txt"
+#define DICTIONARY_DIR "szotarak"
 
 /* A szótárat a dict->file_name nevű fájlba írja (a fájl korábbi tartalmát felülírja).
    Visszatérés: 1 siker, 0 hiba. */

@@ -52,8 +52,7 @@ int text_equals_ignore_case(const char *a, const char *b)
         i++;
     }
 
-    /* 4) mikor egyezik a két szöveg? Gondold végig: mi igaz a[i]-re és b[i]-re, ha
-          mindkettő egyszerre ért a végére, és mi, ha csak az egyik? */
+    /* akkor egyezik a két szöveg, ha mindkettő egyszerre ért a végére */
     if (a[i] == '\0' && b[i] == '\0')
     {
         return 1;

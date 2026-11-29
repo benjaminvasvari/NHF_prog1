@@ -1,7 +1,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* Így kellett includolnom mert ha simén  <sys/stat.h> -t tettem windowson nem működött*/
+#ifdef _WIN32
+#include <direct.h>
+#define MAKE_DIRECTORY(path) _mkdir(path)
+#else
 #include <sys/stat.h>
+#define MAKE_DIRECTORY(path) mkdir(path, 0755)
+#endif
+/* ----------------------- */
 
 #include "actions.h"
 #include "file.h"
@@ -9,7 +18,6 @@
 #include "memory.h"
 #include "debugmalloc.h"
 
-#define DICTIONARY_DIR "szotarak"
 
 /* Kiírja a kérdést, és beolvas egy sort. NULL-t ad, ha vége a bemenetnek. */
 static char *prompt(const char *question)
@@ -258,6 +266,11 @@ static char *ask_phrase(const char *language_name)
 
 void action_open(Dictionary *dict, int *is_open)
 {
+    if (*is_open && !confirm_unsaved(dict))
+    {
+        return;
+    }
+
     int count = 0;
     char **names = dictionary_list_files(DICTIONARY_DIR, &count);
 
