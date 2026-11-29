@@ -50,31 +50,38 @@ static int file_exists(const char *file_name)
     return 1;
 }
 
+/* Számot kér 1 és max között. A 0-tól induló sorszámot adja vissza,
+   -1-et hibás vagy üres bevitelnél (és ha vége a bemenetnek). */
+static int ask_choice(const char *question, int max)
+{
+    char *line = prompt(question);
+
+    if (line == NULL)
+    {
+        return -1;
+    }
+
+    int number = 0;
+
+    if (sscanf(line, "%d", &number) != 1 || number < 1 || number > max)
+    {
+        printf("  Értelmes számot adj meg!\n");
+        free(line);
+        return -1;
+    }
+
+    free(line);
+    return number - 1;
+}
+
 static int ask_language(const Dictionary *dict)
 {
-    int szam = 0;
-
     for (int i = 0; i < dict->language_count; i++)
     {
         printf("    [%d]  %s\n", i + 1, dict->language_names[i]);
     }
 
-    char *sor = prompt("  Melyik nyelven keresel (szám): ");
-
-    if (sor == NULL)
-    {
-        return -1;
-    }
-
-    if (sscanf(sor, "%d", &szam) != 1 || szam < 1 || szam > dict->language_count)
-    {
-        printf("  Értelmes számot adj meg!\n");
-        free(sor);
-        return -1;
-    }
-
-    free(sor);
-    return szam - 1;
+    return ask_choice("  Melyik nyelven keresel (szám): ", dict->language_count);
 }
 
 /* A beírt névből elkészíti a fájl elérési útját: szotarak/<név>.txt
@@ -251,23 +258,31 @@ static char *ask_phrase(const char *language_name)
 
 void action_open(Dictionary *dict, int *is_open)
 {
-    if (*is_open && !confirm_unsaved(dict))
-    {
-        return;
-    }
+    int count = 0;
+    char **names = dictionary_list_files(DICTIONARY_DIR, &count);
 
-    printf("\n  Elérhető szótárak:\n");
-    if (dictionary_list_files(DICTIONARY_DIR) == 0)
+    if (count == 0)
     {
         printf("  Nincs elérhető szótár. Hozz létre egyet az új szótár menüponttal.\n");
         return;
     }
 
-    char *file_name = read_dictionary_path("\n  A megnyitandó szótár neve: ");
-    if (file_name == NULL)
+    printf("\n  Elérhető szótárak:\n");
+    for (int i = 0; i < count; i++)
     {
+        printf("    [%d]  %s\n", i + 1, names[i]);
+    }
+
+    int choice = ask_choice("  Melyiket nyitod meg (szám): ", count);
+
+    if (choice == -1)
+    {
+        free_strings(names, count);
         return;
     }
+
+    char *file_name = build_path(names[choice]);
+    free_strings(names, count);
 
     Dictionary loaded;
     if (dictionary_load(file_name, &loaded))

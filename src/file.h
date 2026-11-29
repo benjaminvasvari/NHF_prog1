@@ -14,8 +14,9 @@ int dictionary_save(const Dictionary *dict);
    sorszámukkal jelzi és kihagyja. */
 int dictionary_load(const char *file_name, Dictionary *dict);
 
-/* Kilistázza a szótárak tárolására szolgált mappából a szótárakat, ezeket kiírja és a darabszámukat visszaadja. */
-int dictionary_list_files(const char *directory);
+/* A mappában található szótárfájlok nevei (kiterjesztés nélkül), ábécésorrendben.
+   A darabszámot a count-ba írja. Nincs találat vagy hiba esetén NULL és 0. A hívó szabadítja fel. */
+char **dictionary_list_files(const char *directory, int *count);
 
 /* A fájl elérési útjából csak a fájlnevet adja vissza (a mappa nélkül); nem másol, nem kell felszabadítani. */
 const char *dictionary_display_name(const char *path);

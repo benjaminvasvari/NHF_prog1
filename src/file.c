@@ -228,19 +228,21 @@ int dictionary_load(const char *file_name, Dictionary *dict)
     return 1;
 }
 
-int dictionary_list_files(const char *directory)
+char **dictionary_list_files(const char *directory, int *count)
 {
+    *count = 0;
+
     DIR *dir = opendir(directory);
-    struct dirent *item;
 
     if (dir == NULL)
     {
-        return 0;
+        return NULL;
     }
 
-    int count = 0;
+    char **names = NULL;
+    struct dirent *item;
 
-    while ((item = readdir(dir)) != NULL) /* soronként a kövi bejegyzés, NULL ha vége */
+    while ((item = readdir(dir)) != NULL)
     {
         const char *name = item->d_name;
         size_t name_length = strlen(name);
@@ -248,12 +250,31 @@ int dictionary_list_files(const char *directory)
 
         if (name_length > extension_length && strcmp(name + name_length - extension_length, DICTIONARY_EXT) == 0)
         {
-            printf("    - %.*s\n", (int)(name_length - extension_length), name);
+            size_t base_length = name_length - extension_length;
 
-            count++;
+            names = safe_realloc(names, (*count + 1) * sizeof(char *));
+            names[*count] = safe_malloc(base_length + 1);
+            memcpy(names[*count], name, base_length);
+            names[*count][base_length] = '\0';
+            (*count)++;
         }
     }
 
     closedir(dir);
-    return count;
+
+    /* ábécésorrend: egyszerű buborékrendezés */
+    for (int i = 0; i < *count - 1; i++)
+    {
+        for (int j = 0; j < *count - 1 - i; j++)
+        {
+            if (strcmp(names[j], names[j + 1]) > 0)
+            {
+                char *temp = names[j];
+                names[j] = names[j + 1];
+                names[j + 1] = temp;
+            }
+        }
+    }
+
+    return names;
 }
