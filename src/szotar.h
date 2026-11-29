@@ -57,4 +57,7 @@ void dictionary_free(Dictionary *dict);
 /* Igaz (1), ha a két szöveg azonos; az ASCII betűknél a kis- és nagybetű nem számít. */
 int text_equals_ignore_case(const char *a, const char *b);
 
+/* Igaz (1), ha a szócikk valamelyik nyelvi mezője (kis-nagybetűtől függetlenül) egyezik a szöveggel. */
+int entry_matches_any(const Dictionary *dict, const Entry *entry, const char *text);
+
 #endif

@@ -38,7 +38,7 @@ int main(void)
             action_add(&dict);
             break;
         case MENU_EDIT:
-            printf("\n  Szócikk módosítása: még nincs kész.\n");
+            action_edit(&dict);
             break;
         case MENU_DELETE:
             action_delete(&dict);

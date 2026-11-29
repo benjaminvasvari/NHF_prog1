@@ -23,7 +23,11 @@ void action_search(const Dictionary *dict);
 /* A szótár mentése a fájlba. */
 void action_save(Dictionary *dict);
 
+/* szócikk törlése */
 void action_delete(Dictionary *dict);
+
+/* szócik módosítása */
+void action_edit(Dictionary *dict);
 
 /* Kilépés előtti ellenőrzés. Igazat (1) ad, ha a program kiléphet, 0-t, ha a felhasználó
    a "mégse" lehetőséget választotta. */

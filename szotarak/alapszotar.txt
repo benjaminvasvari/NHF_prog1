@@ -83,7 +83,7 @@ béka	frog	Frosch
 nap	sun	Sonne
 hold	moon	Mond
 csillag	star	Stern
-ég	sky	Himmel
+ég	sky	teszt modosítas
 felhő	cloud	Wolke
 eső	rain	Regen
 hó	snow	Schnee

@@ -257,3 +257,15 @@ void dictionary_free(Dictionary *dict)
     dict->last = NULL;
     dict->modified = 0;
 }
+
+int entry_matches_any(const Dictionary *dict, const Entry *entry, const char *text)
+{
+    for (int i = 0; i < dict->language_count; i++)
+    {
+        if (entry->translations[i] != NULL && text_equals_ignore_case(entry->translations[i], text))
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

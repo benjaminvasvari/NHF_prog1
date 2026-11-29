@@ -459,14 +459,7 @@ void action_delete(Dictionary *dict)
 
 void action_search(const Dictionary *dict)
 {
-    int nyelv = ask_language(dict);
-
-    if (nyelv == -1)
-    {
-        return;
-    }
-
-    char *szo = prompt("  Add meg a keresett szót: ");
+    char *szo = prompt("  Add meg a keresett kifejezést: ");
 
     if (szo == NULL || szo[0] == '\0')
     {
@@ -474,13 +467,13 @@ void action_search(const Dictionary *dict)
         return;
     }
 
-    int talalat = 0;
-
     printf("\n");
+
+    int talalat = 0;
 
     for (const Entry *entry = dict->first; entry != NULL; entry = entry->next)
     {
-        if (entry->translations[nyelv] != NULL && text_equals_ignore_case(entry->translations[nyelv], szo))
+        if (entry_matches_any(dict, entry, szo))
         {
             if (talalat > 0)
             {
@@ -498,5 +491,63 @@ void action_search(const Dictionary *dict)
     if (talalat == 0)
     {
         printf("  Nincs találat.\n");
+    }
+}
+
+void action_edit(Dictionary *dict)
+{
+    int nyelv = ask_language(dict);
+
+    if (nyelv == -1)
+    {
+        return;
+    }
+
+    char *szo = prompt("  Add meg a módosítandó szót: ");
+
+    if (szo == NULL || szo[0] == '\0')
+    {
+        free(szo);
+        return;
+    }
+
+    Entry *entry = entry_find(dict, nyelv, szo);
+
+    free(szo);
+
+    if (entry == NULL)
+    {
+        printf("  Nincs találat.\n");
+        return;
+    }
+
+    int valtozott = 0;
+
+    printf("\n");
+
+    for (int i = 0; i < dict->language_count; i++)
+    {
+        printf("  %s (jelenleg: %s)\n", dict->language_names[i],
+               entry->translations[i] != NULL ? entry->translations[i] : "-");
+
+        char *uj = ask_phrase("új érték (Enter = változatlan)");
+
+        if (uj[0] != '\0')
+        {
+            translation_set(entry, i, uj); /* másolatot készít, a régit felszabadítja */
+            valtozott = 1;
+        }
+
+        free(uj); /* a translation_set másolt, ezért mindig fel kell szabadítani */
+    }
+
+    if (valtozott)
+    {
+        dict->modified = 1;
+        printf("\n  A szócikk módosítva.\n");
+    }
+    else
+    {
+        printf("\n  Nem történt változás.\n");
     }
 }
